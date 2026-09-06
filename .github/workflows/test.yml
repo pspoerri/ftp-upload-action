@@ -15,6 +15,7 @@ jobs:
         with:
           server: 172.17.0.1   # docker0 gateway = the runner host, as seen from the action container
           port: 2121
+          protocol: ftp   # pyftpdlib test server is plain FTP
           username: user@example.com
           password: s3cret
           source: .

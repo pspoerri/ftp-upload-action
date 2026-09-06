@@ -15,7 +15,7 @@ inputs:
     required: true
   protocol:
     description: ftp (plain) or ftps (explicit TLS, certificate verified)
-    default: ftp
+    default: ftps
   port:
     description: Server port
     default: "21"

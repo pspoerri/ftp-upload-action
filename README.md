@@ -19,7 +19,7 @@ Uploads a directory to your web host with `lftp mirror`. FTP user names like `us
 | `server` | | required |
 | `username` | | required, `@` allowed |
 | `password` | | required |
-| `protocol` | `ftp` | `ftp` (plain) or `ftps` (explicit TLS, certificate verified) |
+| `protocol` | `ftps` | `ftp` (plain) or `ftps` (explicit TLS, certificate verified) |
 | `port` | `21` | |
 | `source` | `.` | local path |
 | `destination` | `/` | remote path |
