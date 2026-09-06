@@ -1,0 +1,39 @@
+name: FTP Upload
+description: Upload a directory to your website via FTP/FTPS (lftp mirror). Usernames containing "@" work.
+branding:
+  icon: upload-cloud
+  color: blue
+inputs:
+  server:
+    description: FTP host name
+    required: true
+  username:
+    description: FTP user name, e.g. user@example.com
+    required: true
+  password:
+    description: FTP password
+    required: true
+  protocol:
+    description: ftp (plain) or ftps (explicit TLS, certificate verified)
+    default: ftp
+  port:
+    description: Server port
+    default: "21"
+  source:
+    description: Local path to upload
+    default: .
+  destination:
+    description: Remote path to upload into
+    default: /
+  delete:
+    description: Delete remote files that no longer exist locally
+    default: "false"
+  exclude:
+    description: Space-separated glob patterns to skip
+    default: .git/ .github/
+  dry_run:
+    description: Show what would be transferred without transferring
+    default: "false"
+runs:
+  using: docker
+  image: Dockerfile

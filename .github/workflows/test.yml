@@ -1,0 +1,25 @@
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start an FTP server whose user name contains "@"
+        run: |
+          mkdir -p /tmp/ftproot
+          pip install --break-system-packages pyftpdlib
+          python3 -m pyftpdlib -p 2121 -u 'user@example.com' -P s3cret -w -d /tmp/ftproot &
+          sleep 2
+      - uses: ./
+        with:
+          server: 172.17.0.1   # docker0 gateway = the runner host, as seen from the action container
+          port: 2121
+          username: user@example.com
+          password: s3cret
+          source: .
+          destination: /
+      - name: Check upload
+        run: |
+          test -f /tmp/ftproot/action.yml
+          test ! -e /tmp/ftproot/.git
