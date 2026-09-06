@@ -1,6 +1,10 @@
 #!/bin/sh
 set -eu
 
+# Empty inputs reach us silently: the runner does not enforce `required`, and lftp opens a dummy session for an empty host.
+need() { [ -n "$2" ] || { echo "input '$1' is empty: check the with: block and the secret it references" >&2; exit 1; }; }
+need server "${INPUT_SERVER:-}"; need username "${INPUT_USERNAME:-}"; need password "${INPUT_PASSWORD:-}"
+
 case "$INPUT_PROTOCOL" in
   ftp)  ssl='set ftp:ssl-allow no' ;;
   ftps) ssl='set ftp:ssl-force yes' ;;
