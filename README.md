@@ -4,7 +4,7 @@ Uploads a directory to your web host with `lftp mirror`. FTP user names like `us
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: pspoerri/ftp-upload-action@v1
+- uses: pspoerri/ftp-upload-action@v2
   with:
     server: ftp.example.com
     username: ${{ secrets.FTP_USERNAME }}   # may contain "@"
