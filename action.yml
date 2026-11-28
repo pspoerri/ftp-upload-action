@@ -29,8 +29,8 @@ inputs:
     description: Delete remote files that no longer exist locally
     default: "false"
   exclude:
-    description: Space-separated glob patterns to skip
-    default: .git/ .github/
+    description: Space-separated glob patterns to skip (.git/ is always skipped)
+    default: .github/
   dry_run:
     description: Show what would be transferred without transferring
     default: "false"
